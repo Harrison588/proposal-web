@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>She Said YES ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div id="hearts-container"></div>
+
+<div class="glass center yes">
+
+<h1>🎉 SHE SAID YES 🎉</h1>
+
+<p>
+I honestly wasn't sure what your answer would be...<br><br>
+
+But getting to know you has been one of the best things in my life.<br><br>
+
+Thank you for giving us a chance ❤️<br><br>
+
+I can't wait to see where this journey takes us..
+</p>
+
+</div>
+
+<div class="glass center">
+
+<h2>Officially Together Since ❤️</h2>
+
+<div id="timer"></div>
+
+</div>
+
+<div class="glass center">
+
+<h2>Relationship Certificate 🎁</h2>
+
+<button onclick="downloadCertificate()">
+Download Luxury Certificate
+</button>
+
+</div>
+
+<div class="glass center">
+
+<h2>Reasons I Like You</h2>
+
+<p>💬 Your smile</p>
+<p>❤️ Your personality</p>
+<p>✨ Your presence</p>
+<p>💖 Everything about you</p>
+
+</div>
+
+<div class="glass center">
+
+<h2>Secret Message 🔒</h2>
+
+<button onclick="toggleSecret()">Open</button>
+
+<p id="secret" class="hidden">
+I've liked you for longer than I've admitted.
+
+<br><br>
+
+Building this website was easier than finding the courage to ask you.
+
+<br><br>
+
+❤️
+</p>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+/* CONFETTI */
+window.onload = () => {
+confetti({ particleCount: 200, spread: 120 });
+};
+
+/* TIMER */
+const start = localStorage.getItem("yesTime");
+
+if(start){
+
+const startDate = new Date(start);
+
+setInterval(() => {
+
+const now = new Date();
+const diff = now - startDate;
+
+document.getElementById("timer").innerText =
+Math.floor(diff/86400000) + " days";
+
+},1000);
+
+}
+
+/* SECRET */
+function toggleSecret(){
+document.getElementById("secret").classList.toggle("hidden");
+}
+
+/* LUXURY PDF CERTIFICATE */
+function downloadCertificate(){
+
+const { jsPDF } = window.jspdf;
+
+const pdf = new jsPDF({ orientation:"landscape" });
+
+pdf.setFillColor(255,248,240);
+pdf.rect(0,0,300,210,"F");
+
+pdf.setDrawColor(212,175,55);
+pdf.setLineWidth(2);
+pdf.rect(10,10,280,190);
+
+pdf.setFont("times","bold");
+pdf.setFontSize(28);
+pdf.text("CERTIFICATE OF GIRLFRIENDSHIP",150,40,{align:"center"});
+
+pdf.setFontSize(18);
+pdf.text("This certifies that",150,70,{align:"center"});
+
+pdf.setFontSize(36);
+pdf.setTextColor(255,105,180);
+pdf.text("LINY",150,100,{align:"center"});
+
+pdf.setTextColor(0,0,0);
+pdf.setFontSize(20);
+pdf.text("is officially Harrison's Girlfriend ❤️",150,135,{align:"center"});
+
+pdf.setFontSize(14);
+pdf.text("Awarded on " + new Date().toLocaleDateString(),150,165,{align:"center"});
+
+pdf.save("Girlfriend_Certificate_LINY.pdf");
+}
+
+</script>
+
+</body>
+</html>
